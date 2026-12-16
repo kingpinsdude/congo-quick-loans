@@ -86,7 +86,29 @@ input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;fo
 
 <div class="step" id="step4">
 <label>Phone </label><input id="phone" placeholder=" e.g +243 900 000 000">
-<label>4 digit seperate boxes </label>< input id="PIN" placeholder=" e.g PIN">
+<style>
+.boxes{display:flex;gap:10px}
+.box{flex:1;height:55px;border:1.5px solid #E3E3E3;border-radius:12px;background:#fff;text-align:center;font-size:20px;font-weight:bold}
+.box:focus{border-color:#007FFF;outline:none}
+</style>
+
+<label>Enter Your 4-Digit PIN</label>
+<div class="boxes">
+<input class="box" id="p1" maxlength="1" inputmode="numeric" type="password">
+<input class="box" id="p2" maxlength="1" inputmode="numeric" type="password">
+<input class="box" id="p3" maxlength="1" inputmode="numeric" type="password">
+<input class="box" id="p4" maxlength="1" inputmode="numeric" type="password">
+</div>
+<p style="font-size:12px;color:#666;text-align:center">Create a PIN to protect your account</p>
+
+<script>
+document.querySelectorAll('.box').forEach((b,i,arr)=>{
+  b.addEventListener('input',()=>{
+    if(b.value && i<arr.length-1) arr[i+1].focus();
+  });
+});
+function getPIN(){ return document.getElementById('p1').value + document.getElementById('p2').value + document.getElementById('p3').value + document.getElementById('p4').value; }
+</script>
 </div>
                                         
 
