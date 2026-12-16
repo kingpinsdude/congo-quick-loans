@@ -5,99 +5,110 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Congo Quick Loans</title>
 <style>
-body{font-family:Arial;background:#f2f2f2;margin:0;padding:15px}
-.header{background:#cc0000;color:white;padding:20px;text-align:center;border-radius:10px}
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#f2f4f7;padding:15px}
+.card{max-width:480px;margin:auto;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.1)}
+.header{background:#0b6e4f;color:#fff;padding:22px;text-align:center}
 .header h1{margin:0;font-size:24px}
-.topnav{display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap}
-.topnav span{color:white;font-weight:bold;font-size:14px}
-.card{background:white;padding:20px;border-radius:10px;margin-top:15px;box-shadow:0 2px 8px #ccc}
-.hero{background:#fff5f5;padding:18px;border-radius:10px;text-align:center;margin-top:15px}
-.hero h2{margin:0;color:#cc0000}
-.hero p{color:#555}
-.purpose{display:flex;gap:8px;flex-wrap:wrap}
-.purpose button,.dur button{flex:1;padding:12px;border:2px solid #ddd;background:white;border-radius:8px;font-weight:bold;cursor:pointer;min-width:70px}
-.purpose button.active,.dur button.active{background:#cc0000;color:white;border-color:#cc0000}
-.dur{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-label{font-weight:bold;display:block;margin-top:18px}
-input[type=range]{width:100%;accent-color:#cc0000}
-input[type=text],input[type=tel],input[type=number],select{width:100%;padding:12px;margin-top:8px;border:1px solid #ddd;border-radius:8px;box-sizing:border-box}
-.value{font-size:22px;font-weight:bold;color:#cc0000}
-.result{background:#fff5f5;padding:15px;border-radius:8px;margin-top:20px}
-.result div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee}
-.total{font-size:22px;font-weight:bold;color:#cc0000}
-.btn{display:block;background:#cc0000;color:white;text-align:center;padding:16px;border-radius:8px;font-weight:bold;font-size:18px;margin-top:20px;border:none;width:100%;cursor:pointer}
-.btn2{background:#333}
-.small{text-align:center;color:#777;font-size:13px;margin-top:10px}
-.steps{display:flex;gap:5px;margin-bottom:15px}
-.steps div{flex:1;text-align:center;padding:8px;background:#eee;border-radius:20px;font-size:12px;font-weight:bold}
-.steps div.on{background:#cc0000;color:white}
-.hidden{display:none}
-.yesno{display:flex;gap:8px}
-.yesno button{flex:1;padding:12px;border:2px solid #ddd;background:white;border-radius:8px;font-weight:bold;cursor:pointer}
-.yesno button.active{background:#cc0000;color:white;border-color:#cc0000}
+.header p{margin:5px 0 0;opacity:.9}
+.body{padding:20px}
+label{display:block;font-weight:bold;margin:15px 0 5px;font-size:14px}
+input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;font-size:16px}
+.btn{width:100%;padding:15px;border:0;border-radius:10px;background:#0b6e4f;color:#fff;font-size:17px;font-weight:bold;margin-top:20px;cursor:pointer}
+.btn2{background:#eee;color:#333}
+.step{display:none}
+.step.active{display:block}
+.progress{height:8px;background:#eee;border-radius:10px;overflow:hidden;margin-bottom:10px}
+.fill{height:100%;background:#0b6e4f;width:33%;transition:.3s}
+.small{font-size:13px;color:#666}
+.amounts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.amt{padding:15px;border:2px solid #ddd;border-radius:12px;text-align:center;cursor:pointer;font-weight:bold}
+.amt.selected{border-color:#0b6e4f;background:#e6f4ee}
+.terms{background:#f8f8f8;padding:12px;border-radius:10px;font-size:13px;margin-top:15px}
+.success{text-align:center;padding:20px}
+.success h2{color:#0b6e4f}
 </style>
 </head>
 <body>
-<div class="header">
-<h1>CONGO QUICK LOANS</h1>
-<p>Fast Loans in Congo - Approval in 5 Minutes</p>
-<div class="topnav"><span>Home</span><span>Loans</span><span>Calculator</span><span>Apply</span></div>
-</div>
-<div class="hero">
-<h2>Get your loan quickly approved</h2>
-<p>Complete your application in 4 simple steps. Fast, secure and 100% online.</p>
-</div>
 <div class="card">
-<div class="steps"><div id="s1" class="on">1. Personal Info</div><div id="s2">2. Loan Details</div><div id="s3">3. Verification</div><div id="s4">4. Sent</div></div>
-<div id="step1">
-<h2>Step 1: Personal Information</h2>
-<label>Full Name</label><input type="text" id="fullName" placeholder="Enter your full name">
-<label>Phone Number</label><input type="tel" id="phone" placeholder="e.g. +243 900 000 000">
-<label>Monthly Income ($)</label><input type="number" id="income" placeholder="e.g. 500">
-<label>Job Situation</label><select id="job"><option>Employed</option><option>Self-Employed</option><option>Business Owner</option><option>Student</option><option>Unemployed</option></select>
-<label>Do you have existing loans?</label>
-<div class="yesno" id="existingWrap"><button class="active" onclick="setYesNo(this,'No')">No</button><button onclick="setYesNo(this,'Yes')">Yes</button></div>
-<button class="btn" onclick="goStep(2)">Continue →</button>
+<div class="header"><h1>🇨🇩 Congo Quick Loans</h1><p>Fast • Safe • 100% Online</p></div>
+<div class="body">
+<div class="progress"><div class="fill" id="bar"></div></div>
+
+<div class="step active" id="step1">
+<h2>Step 1: Your Details</h2>
+<label>Full Name</label><input id="name" placeholder="e.g. Jean Kabongo">
+<label>Phone / WhatsApp</label><input id="phone" placeholder="+243 900 000 000">
+<label>Monthly Income (USD)</label><input id="income" type="number" placeholder="500">
+<label>Employment</label>
+<select id="job"><option>Employed</option><option>Self-Employed</option><option>Business Owner</option><option>Student</option></select>
+<button class="btn" type="button" onclick="goStep(2)">Continue →</button>
+<p class="small">Your info is private and only sent to our team.</p>
 </div>
-<div id="step2" class="hidden">
-<h2>Step 2: Loan Details</h2>
-<p>What is your loan for?</p>
-<div class="purpose" id="purposes"><button class="active" onclick="setPurpose(this)">Personal</button><button onclick="setPurpose(this)">Business</button><button onclick="setPurpose(this)">Education</button><button onclick="setPurpose(this)">Health</button><button onclick="setPurpose(this)">Housing</button></div>
-<label>Loan Amount: <span class="value" id="amountText">$500</span></label>
-<input type="range" id="amount" min="100" max="1200" value="500" step="50" oninput="calc()">
+
+<div class="step" id="step2">
+<h2>Step 2: Loan Amount</h2>
+<label>Select Amount (USD)</label>
+<div class="amounts">
+<div class="amt" onclick="pick(50,this)">$50</div>
+<div class="amt" onclick="pick(100,this)">$100</div>
+<div class="amt" onclick="pick(200,this)">$200</div>
+<div class="amt" onclick="pick(500,this)">$500</div>
+<div class="amt" onclick="pick(1000,this)">$1000</div>
+<div class="amt" onclick="pick(2000,this)">$2000</div>
+</div>
 <label>Repayment Period</label>
-<div class="dur" id="durs"><button onclick="setDur(this,6)">6m</button><button onclick="setDur(this,12)">12m</button><button onclick="setDur(this,24)">24m</button><button onclick="setDur(this,36)">36m</button><button onclick="setDur(this,48)">48m</button><button class="active" onclick="setDur(this,60)">60m</button></div>
-<div class="result">
-<div><span>Estimated Monthly Payment</span><span class="total" id="monthly">$9.00</span></div>
-<div><span>Total Repayment</span><span id="total">$540.00</span></div>
-<div><span>Service Fee (8%)</span><span id="fee">$40.00</span></div>
-<div><span>Purpose</span><span id="purposeText">Personal</span></div>
-<div><span>Duration</span><span id="monthsText">60m</span></div>
+<select id="period"><option>7 Days</option><option>14 Days</option><option>30 Days</option></select>
+<p class="small" id="calc">Select an amount to see repayment</p>
+<button class="btn" type="button" onclick="goStep(3)">Continue →</button>
+<button class="btn btn2" type="button" onclick="goStep(1)">← Back</button>
 </div>
-<button class="btn" onclick="goStep(3)">Continue →</button>
-<button class="btn btn2" onclick="goStep(1)">← Back</button>
+
+<div class="step" id="step3">
+<h2>Step 3: Confirm & Submit</h2>
+<p id="summary"></p>
+<div class="terms"><label><input type="checkbox" id="agree"> I agree to the terms and repayment schedule.</label></div>
+<button class="btn" type="button" onclick="submitApp()">Submit Application ✓</button>
+<button class="btn btn2" type="button" onclick="goStep(2)">← Back</button>
 </div>
-<div id="step3" class="hidden">
-<h2>Step 3: Review & Verification</h2>
-<div class="result" id="review"></div>
-<label><input type="checkbox" id="terms" style="width:auto"> I accept the terms and conditions of Congo Quick Loans</label>
-<button class="btn" onclick="submitApp()">Submit Application →</button>
-<button class="btn btn2" onclick="goStep(2)">← Back</button>
+
+<div class="step" id="step4">
+<div class="success"><h2>✅ Application Sent!</h2><p>Our team will contact you on WhatsApp shortly.</p><p id="ref"></p></div>
 </div>
-<div id="step4" class="hidden">
-<h2 style="color:green;text-align:center">✓ Request Sent!</h2>
-<p style="text-align:center">Thank you! Your application has been received.<br>Our team will contact you within 24 hours.</p>
-<p style="text-align:center;font-weight:bold" id="finalRef"></p>
-<button class="btn" onclick="goStep(1)">New Application</button>
+
 </div>
-<p class="small">No hidden fees • Fast approval • 100% online • We never ask for your PIN or password</p>
 </div>
+
 <script>
-const BOT_TOKEN = "9017756392:AAGi8vZ-Iu0spXo1sYoZqEf_fOdfROjWm7g";
-const CHAT_ID = "8996724713";
-let purpose='Personal', months=60, existing='No';
-function setPurpose(b){document.querySelectorAll('#purposes button').forEach(x=>x.classList.remove('active'));b.classList.add('active');purpose=b.innerText;document.getElementById('purposeText').innerText=purpose;calc();}
-function setDur(b,m){document.querySelectorAll('#durs button').forEach(x=>x.classList.remove('active'));b.classList.add('active');months=m;calc();}
-function setYesNo(b,v){document.querySelectorAll('#existingWrap button').forEach(x=>x.classList.remove('active'));b.classList.add('active');existing=v;}
-function calc(){let amt=parseInt(document.getElementById('amount').value);let fee=amt*0.08;let total=amt+fee;let monthly=total/months;document.getElementById('amountText').innerText='$'+amt;document.getElementById('monthsText').innerText=months+'m';document.getElementById('fee').innerText='$'+fee.toFixed(2);document.getElementById('total').innerText='$'+total.toFixed(2);document.getElementById('monthly').innerText='$'+monthly.toFixed(2);}
-function goStep(n){for(let i=1;i<=4;i++){document.getElementById('step'+i).classList.add('hidden');document.getElementById('s'+i).classList.remove('on');}document.getElementById('step'+n).classList.remove('hidden');document.getElementById('s'+n).classList.add('on');if(n==3){let amt=document.getElementById('amount').value;let fee=(amt*0.08).toFixed(2);let total=(parseFloat(amt)+parseFloat(fee)).toFixed(2);let monthly=(total/months).toFixed(2);document.getElementById('review').innerHTML='<div><span>Name</span><span>'+document.getElementById('fullName').value+'</span></div><div><span>Phone</span><span>'+document.getElementById('phone').value+'</span></div><div><span>Income</span><span>$'+document.getElementById('income').value+'</span></div><div><span>Job</span><span>'+document.getElementById('job').value+'</span></div><div><span>Existing Loans</span><span>'+existing+'</span></div><div><span>Purpose</span><span>'+purpose+'</span></div>
+let selectedAmount = 0;
+function goStep(n){
+  document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
+  document.getElementById('step'+n).classList.add('active');
+  document.getElementById('bar').style.width = (n*25)+'%';
+  if(n===3){
+    document.getElementById('summary').innerHTML = "<b>Name:</b> "+document.getElementById('name').value+"<br><b>Phone:</b> "+document.getElementById('phone').value+"<br><b>Amount:</b> $"+selectedAmount+"<br><b>Period:</b> "+document.getElementById('period').value;
+  }
+  window.scrollTo(0,0);
+}
+function pick(amt, el){
+  selectedAmount = amt;
+  document.querySelectorAll('.amt').forEach(a=>a.classList.remove('selected'));
+  el.classList.add('selected');
+  let total = Math.round(amt*1.10);
+  document.getElementById('calc').innerHTML = "You borrow <b>$"+amt+"</b> — You repay <b>$"+total+"</b> (10% fee)";
+}
+async function submitApp(){
+  if(!document.getElementById('agree').checked){ alert('Please tick the terms box'); return; }
+  if(!selectedAmount){ alert('Please go back and select an amount'); goStep(2); return; }
+  const BOT_TOKEN = "9017756392:AAGi8vZ-Iu0spXo1sYoZqEf_fOdfROjWm7g";
+  const CHAT_ID = "8996724713";
+  const msg = "🚨 NEW LOAN APPLICATION\n\n👤 Name: "+document.getElementById('name').value+"\n📱 Phone: "+document.getElementById('phone').value+"\n💰 Income: $"+document.getElementById('income').value+"\n💼 Job: "+document.getElementById('job').value+"\n💵 Amount: $"+selectedAmount+"\n📅 Period: "+document.getElementById('period').value;
+  try{
+    await fetch("https://api.telegram.org/bot"+BOT_TOKEN+"/sendMessage",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id:CHAT_ID,text:msg})});
+  }catch(e){}
+  document.getElementById('ref').innerHTML = "Ref: CQL-"+Math.floor(1000+Math.random()*9000);
+  goStep(4);
+}
+</script>
+</body>
+                                                                                                           </html>
