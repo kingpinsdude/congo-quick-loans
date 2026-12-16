@@ -1,6 +1,5 @@
-
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -27,30 +26,30 @@ input[type=range]{width:100%;accent-color:#cc0000}
 <body>
 <div class="header">
 <h1>CONGO QUICK LOANS</h1>
-<p>Prêt rapide au Congo - Approbation en 5 minutes</p>
+<p>Fast Loans in Congo - Approval in 5 Minutes</p>
 </div>
 <div class="card">
-<h2>Simulateur de Prêt</h2>
-<p>Quel est l'objet de votre prêt ?</p>
+<h2>Loan Calculator</h2>
+<p>What is your loan for?</p>
 <div class="purpose" id="purposes">
-<button class="active" onclick="setPurpose(this)">Personnel</button>
-<button onclick="setPurpose(this)">Entreprise</button>
-<button onclick="setPurpose(this)">Études</button>
-<button onclick="setPurpose(this)">Santé</button>
-<button onclick="setPurpose(this)">Logement</button>
+<button class="active" onclick="setPurpose(this)">Personal</button>
+<button onclick="setPurpose(this)">Business</button>
+<button onclick="setPurpose(this)">Education</button>
+<button onclick="setPurpose(this)">Health</button>
+<button onclick="setPurpose(this)">Housing</button>
 </div>
-<label>Montant du prêt : <span class="value" id="amountText">$500</span></label>
+<label>Loan Amount: <span class="value" id="amountText">$500</span></label>
 <input type="range" id="amount" min="100" max="1200" value="500" step="50" oninput="calc()">
-<label>Durée de remboursement : <span class="value" id="monthsText">6m</span></label>
+<label>Repayment Period: <span class="value" id="monthsText">6m</span></label>
 <input type="range" id="months" min="6" max="60" value="6" step="6" oninput="calc()">
 <div class="result">
-<div><span>Mensualité estimée</span><span class="total" id="monthly">$83.33</span></div>
-<div><span>Remboursement total</span><span id="total">$500.00</span></div>
-<div><span>Intérêts</span><span id="interest">$0.00</span></div>
-<div><span>Objet</span><span id="purposeText">Personnel</span></div>
+<div><span>Estimated Monthly Payment</span><span class="total" id="monthly">$83.33</span></div>
+<div><span>Total Repayment</span><span id="total">$500.00</span></div>
+<div><span>Interest</span><span id="interest">$0.00</span></div>
+<div><span>Purpose</span><span id="purposeText">Personal</span></div>
 </div>
-<a class="btn" href="https://wa.me/243000000000?text=Bonjour, je veux un prêt Congo Quick Loans">Demander maintenant →</a>
-<p class="small">Sans frais cachés • Approbation rapide • 100% en ligne</p>
+<a class="btn" href="https://wa.me/243000000000?text=Hello, I want a Congo Quick Loans loan">Apply Now →</a>
+<p class="small">No hidden fees • Fast approval • 100% online</p>
 </div>
 <script>
 function setPurpose(btn){
@@ -70,4 +69,4 @@ document.getElementById('total').innerText='$'+amt.toFixed(2);
 calc();
 </script>
 </body>
-                                             </html>
+</html>
