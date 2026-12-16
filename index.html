@@ -19,8 +19,9 @@ input[type=range]{width:100%;accent-color:#cc0000}
 .result{background:#fff5f5;padding:15px;border-radius:8px;margin-top:20px}
 .result div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee}
 .total{font-size:22px;font-weight:bold;color:#cc0000}
-.btn{display:block;background:#cc0000;color:white;text-align:center;padding:16px;border-radius:8px;text-decoration:none;font-weight:bold;font-size:18px;margin-top:20px}
-.small{text-align:center;color:#777;font-size:13px;margin-top:10px}
+.btn{display:block;background:#cc0000;color:white;text-align:center;padding:16px;border-radius:8px;font-weight:bold;font-size:18px;margin-top:20px;border:none;width:100%;cursor:pointer}
+.apply{text-align:center;color:#777;font-size:13px;margin-top:10px}
+input[type=text],input[type=tel]{width:100%;padding:12px;margin-top:8px;border:1px solid #ddd;border-radius:8px;box-sizing:border-box}
 </style>
 </head>
 <body>
@@ -48,6 +49,11 @@ input[type=range]{width:100%;accent-color:#cc0000}
 <div><span>Interest</span><span id="interest">$0.00</span></div>
 <div><span>Purpose</span><span id="purposeText">Personal</span></div>
 </div>
+<label>Your Full Name</label>
+<input type="text" placeholder="Enter your full name">
+<label>Your Phone Number</label>
+<input type="tel" placeholder="Enter your phone number">
+<button class="btn" onclick="alert('Thank you! Your application has been received.')">Apply Now →</button>
 <p class="apply">No hidden fees • Fast approval • 100% online</p>
 </div>
 <script>
@@ -68,4 +74,4 @@ document.getElementById('total').innerText='$'+amt.toFixed(2);
 calc();
 </script>
 </body>
-</html>
+  </html>
