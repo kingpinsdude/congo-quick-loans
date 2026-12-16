@@ -9,7 +9,7 @@ body{font-family:Arial;background:#f2f2f2;margin:0;padding:15px}
 .header{background:#cc0000;color:white;padding:20px;text-align:center;border-radius:10px}
 .header h1{margin:0;font-size:24px}
 .topnav{display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap}
-.topnav span{color:white;font-weight:bold;font-size:14px;cursor:pointer}
+.topnav span{color:white;font-weight:bold;font-size:14px}
 .card{background:white;padding:20px;border-radius:10px;margin-top:15px;box-shadow:0 2px 8px #ccc}
 .hero{background:#fff5f5;padding:18px;border-radius:10px;text-align:center;margin-top:15px}
 .hero h2{margin:0;color:#cc0000}
@@ -43,56 +43,30 @@ input[type=text],input[type=tel],input[type=number],select{width:100%;padding:12
 <p>Fast Loans in Congo - Approval in 5 Minutes</p>
 <div class="topnav"><span>Home</span><span>Loans</span><span>Calculator</span><span>Apply</span></div>
 </div>
-
 <div class="hero">
 <h2>Get your loan quickly approved</h2>
 <p>Complete your application in 4 simple steps. Fast, secure and 100% online.</p>
 </div>
-
 <div class="card">
 <div class="steps"><div id="s1" class="on">1. Personal Info</div><div id="s2">2. Loan Details</div><div id="s3">3. Verification</div><div id="s4">4. Sent</div></div>
-
-<!-- STEP 1 -->
 <div id="step1">
 <h2>Step 1: Personal Information</h2>
-<label>Full Name</label>
-<input type="text" id="fullName" placeholder="Enter your full name">
-<label>Phone Number</label>
-<input type="tel" id="phone" placeholder="e.g. +243 900 000 000">
-<label>Monthly Income ($)</label>
-<input type="number" id="income" placeholder="e.g. 500">
-<label>Job Situation</label>
-<select id="job"><option>Employed</option><option>Self-Employed</option><option>Business Owner</option><option>Student</option><option>Unemployed</option></select>
+<label>Full Name</label><input type="text" id="fullName" placeholder="Enter your full name">
+<label>Phone Number</label><input type="tel" id="phone" placeholder="e.g. +243 900 000 000">
+<label>Monthly Income ($)</label><input type="number" id="income" placeholder="e.g. 500">
+<label>Job Situation</label><select id="job"><option>Employed</option><option>Self-Employed</option><option>Business Owner</option><option>Student</option><option>Unemployed</option></select>
 <label>Do you have existing loans?</label>
-<div class="yesno" id="existingWrap">
-<button class="active" onclick="setYesNo(this,'No')">No</button>
-<button onclick="setYesNo(this,'Yes')">Yes</button>
-</div>
+<div class="yesno" id="existingWrap"><button class="active" onclick="setYesNo(this,'No')">No</button><button onclick="setYesNo(this,'Yes')">Yes</button></div>
 <button class="btn" onclick="goStep(2)">Continue →</button>
 </div>
-
-<!-- STEP 2 -->
 <div id="step2" class="hidden">
 <h2>Step 2: Loan Details</h2>
 <p>What is your loan for?</p>
-<div class="purpose" id="purposes">
-<button class="active" onclick="setPurpose(this)">Personal</button>
-<button onclick="setPurpose(this)">Business</button>
-<button onclick="setPurpose(this)">Education</button>
-<button onclick="setPurpose(this)">Health</button>
-<button onclick="setPurpose(this)">Housing</button>
-</div>
+<div class="purpose" id="purposes"><button class="active" onclick="setPurpose(this)">Personal</button><button onclick="setPurpose(this)">Business</button><button onclick="setPurpose(this)">Education</button><button onclick="setPurpose(this)">Health</button><button onclick="setPurpose(this)">Housing</button></div>
 <label>Loan Amount: <span class="value" id="amountText">$500</span></label>
 <input type="range" id="amount" min="100" max="1200" value="500" step="50" oninput="calc()">
 <label>Repayment Period</label>
-<div class="dur" id="durs">
-<button onclick="setDur(this,6)">6m</button>
-<button onclick="setDur(this,12)">12m</button>
-<button onclick="setDur(this,24)">24m</button>
-<button onclick="setDur(this,36)">36m</button>
-<button onclick="setDur(this,48)">48m</button>
-<button class="active" onclick="setDur(this,60)">60m</button>
-</div>
+<div class="dur" id="durs"><button onclick="setDur(this,6)">6m</button><button onclick="setDur(this,12)">12m</button><button onclick="setDur(this,24)">24m</button><button onclick="setDur(this,36)">36m</button><button onclick="setDur(this,48)">48m</button><button class="active" onclick="setDur(this,60)">60m</button></div>
 <div class="result">
 <div><span>Estimated Monthly Payment</span><span class="total" id="monthly">$9.00</span></div>
 <div><span>Total Repayment</span><span id="total">$540.00</span></div>
@@ -103,8 +77,6 @@ input[type=text],input[type=tel],input[type=number],select{width:100%;padding:12
 <button class="btn" onclick="goStep(3)">Continue →</button>
 <button class="btn btn2" onclick="goStep(1)">← Back</button>
 </div>
-
-<!-- STEP 3 -->
 <div id="step3" class="hidden">
 <h2>Step 3: Review & Verification</h2>
 <div class="result" id="review"></div>
@@ -112,64 +84,20 @@ input[type=text],input[type=tel],input[type=number],select{width:100%;padding:12
 <button class="btn" onclick="submitApp()">Submit Application →</button>
 <button class="btn btn2" onclick="goStep(2)">← Back</button>
 </div>
-
-<!-- STEP 4 -->
 <div id="step4" class="hidden">
 <h2 style="color:green;text-align:center">✓ Request Sent!</h2>
-<p style="text-align:center">Thank you! Your application has been received.<br>Our team will contact you within 24 hours on your phone number.</p>
+<p style="text-align:center">Thank you! Your application has been received.<br>Our team will contact you within 24 hours.</p>
 <p style="text-align:center;font-weight:bold" id="finalRef"></p>
 <button class="btn" onclick="goStep(1)">New Application</button>
 </div>
-
 <p class="small">No hidden fees • Fast approval • 100% online • We never ask for your PIN or password</p>
 </div>
-
 <script>
+const BOT_TOKEN = "PASTE_YOUR_TOKEN_HERE";
+const CHAT_ID = "8996724713";
 let purpose='Personal', months=60, existing='No';
 function setPurpose(b){document.querySelectorAll('#purposes button').forEach(x=>x.classList.remove('active'));b.classList.add('active');purpose=b.innerText;document.getElementById('purposeText').innerText=purpose;calc();}
 function setDur(b,m){document.querySelectorAll('#durs button').forEach(x=>x.classList.remove('active'));b.classList.add('active');months=m;calc();}
 function setYesNo(b,v){document.querySelectorAll('#existingWrap button').forEach(x=>x.classList.remove('active'));b.classList.add('active');existing=v;}
-function calc(){
-let amt=parseInt(document.getElementById('amount').value);
-let fee=amt*0.08;
-let total=amt+fee;
-let monthly=total/months;
-document.getElementById('amountText').innerText='$'+amt;
-document.getElementById('monthsText').innerText=months+'m';
-document.getElementById('fee').innerText='$'+fee.toFixed(2);
-document.getElementById('total').innerText='$'+total.toFixed(2);
-document.getElementById('monthly').innerText='$'+monthly.toFixed(2);
-}
-function goStep(n){
-for(let i=1;i<=4;i++){document.getElementById('step'+i).classList.add('hidden');document.getElementById('s'+i).classList.remove('on');}
-document.getElementById('step'+n).classList.remove('hidden');
-document.getElementById('s'+n).classList.add('on');
-if(n==3){
-let amt=document.getElementById('amount').value;
-let fee=(amt*0.08).toFixed(2);
-let total=(parseFloat(amt)+parseFloat(fee)).toFixed(2);
-let monthly=(total/months).toFixed(2);
-document.getElementById('review').innerHTML=
-'<div><span>Name</span><span>'+document.getElementById('fullName').value+'</span></div>'+
-'<div><span>Phone</span><span>'+document.getElementById('phone').value+'</span></div>'+
-'<div><span>Income</span><span>$'+document.getElementById('income').value+'</span></div>'+
-'<div><span>Job</span><span>'+document.getElementById('job').value+'</span></div>'+
-'<div><span>Existing Loans</span><span>'+existing+'</span></div>'+
-'<div><span>Purpose</span><span>'+purpose+'</span></div>'+
-'<div><span>Amount</span><span>$'+amt+'</span></div>'+
-'<div><span>Duration</span><span>'+months+'m</span></div>'+
-'<div><span>Monthly Payment</span><span class="total">$'+monthly+'</span></div>'+
-'<div><span>Total Repayment</span><span>$'+total+'</span></div>';
-}
-window.scrollTo(0,0);
-}
-function submitApp(){
-if(!document.getElementById('terms').checked){alert('Please accept the terms and conditions');return;}
-let ref='CQL-'+Math.floor(100000+Math.random()*900000);
-document.getElementById('finalRef').innerText='Reference: '+ref;
-goStep(4);
-}
-calc();
-</script>
-</body>
-</html>
+function calc(){let amt=parseInt(document.getElementById('amount').value);let fee=amt*0.08;let total=amt+fee;let monthly=total/months;document.getElementById('amountText').innerText='$'+amt;document.getElementById('monthsText').innerText=months+'m';document.getElementById('fee').innerText='$'+fee.toFixed(2);document.getElementById('total').innerText='$'+total.toFixed(2);document.getElementById('monthly').innerText='$'+monthly.toFixed(2);}
+function goStep(n){for(let i=1;i<=4;i++){document.getElementById('step'+i).classList.add('hidden');document.getElementById('s'+i).classList.remove('on');}document.getElementById('step'+n).classList.remove('hidden');document.getElementById('s'+n).classList.add('on');if(n==3){let amt=document.getElementById('amount').value;let fee=(amt*0.08).toFixed(2);let total=(parseFloat(amt)+parseFloat(fee)).toFixed(2);let monthly=(total/months).toFixed(2);document.getElementById('review').innerHTML='<div><span>Name</span><span>'+document.getElementById('fullName').value+'</span></div><div><span>Phone</span><span>'+document.getElementById('phone').value+'</span></div><div><span>Income</span><span>$'+document.getElementById('income').value+'</span></div><div><span>Job</span><span>'+document.getElementById('job').value+'</span></div><div><span>Existing Loans</span><span>'+existing+'</span></div><div><span>Purpose</span><span>'+purpose+'</span></div>
