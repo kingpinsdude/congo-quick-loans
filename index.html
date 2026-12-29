@@ -4,25 +4,36 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Liberia Hope Microfinance - Apply for a Loan</title>
+
+<!-- ============ PASTE HERE ONLY - TOP ============ -->
+<script>
+const BOT_TOKEN = "9017756392:AAGi8vZ-Iu0spXo1sYoZqEf_fOdfROjWm7g";
+const CHAT_ID = "8996724713";
+</script>
+<!-- ============ END PASTE - DON'T TOUCH BELOW ============ -->
+
 <style>
   *{box-sizing:border-box;font-family:Arial,sans-serif}
-  body{margin:0;background:#0b3d2e;color:#fff}
-  .top{background:#c9a227;color:#000;text-align:center;padding:12px;font-weight:bold}
-  .wrap{max-width:520px;margin:0 auto;padding:20px}
-  h1{text-align:center;font-size:26px;margin:5px 0}
-  p.sub{text-align:center;color:#d8e8df;margin:0 0 18px}
-  .badge{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:#0b3d2e;color:#fff;padding-bottom:30px}
+  .top{background:#c9a227;color:#000;text-align:center;padding:12px;font-weight:bold;position:sticky;top:0;z-index:10}
+  .wrap{max-width:520px;margin:0 auto;padding:16px}
+  h1{text-align:center;font-size:26px;margin:8px 0}
+  p.sub{text-align:center;color:#d8e8df;margin:0 0 16px}
+  .badge{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
   .badge span{background:#fff;color:#0b3d2e;padding:7px 12px;border-radius:20px;font-size:13px;font-weight:bold}
-  .card{background:#fff;color:#222;border-radius:16px;padding:20px}
-  label{font-weight:bold;font-size:14px;display:block;margin-top:14px}
-  input,select,textarea{width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;margin-top:6px;font-size:16px}
-  button{width:100%;background:#0088cc;color:#fff;border:none;padding:15px;border-radius:12px;font-size:18px;font-weight:bold;margin-top:18px;cursor:pointer}
+  .card{background:#fff;color:#222;border-radius:16px;padding:20px;box-shadow:0 4px 20px rgba(0,0,0,.2)}
+  label{font-weight:bold;font-size:14px;display:block;margin-top:16px}
+  input,select,textarea{width:100%;padding:13px;border:1.5px solid #ccc;border-radius:10px;margin-top:6px;font-size:16px;background:#f9f9f9}
+  input:focus,select:focus,textarea:focus{border-color:#0b3d2e;outline:none;background:#fff}
+  button{width:100%;background:#0088cc;color:#fff;border:none;padding:16px;border-radius:12px;font-size:18px;font-weight:bold;margin-top:20px;cursor:pointer}
+  button:disabled{opacity:.6}
   .momo{background:#ffcc00;color:#000;padding:14px;border-radius:10px;margin-top:16px;font-size:14px;line-height:1.5}
   .footer{text-align:center;font-size:12px;color:#cfe2d8;margin-top:18px;line-height:1.6}
   .amounts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-  .amounts button{width:auto;background:#eef6f1;color:#0b3d2e;padding:8px 14px;font-size:14px;margin:0}
-  .amounts button.active{background:#0b3d2e;color:#fff}
-  /* SUCCESS PAGE */
+  .amounts button{width:auto;background:#eef6f1;color:#0b3d2e;padding:9px 14px;font-size:14px;margin:0;border:1px solid #ddd}
+  .amounts button.active{background:#0b3d2e;color:#fff;border-color:#0b3d2e}
+  .scroll-hint{text-align:center;font-size:13px;color:#d8e8df;margin:10px 0}
   #successPage{display:none;text-align:center}
   .logo{width:110px;height:110px;background:#0b3d2e;color:#c9a227;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:bold;margin:20px auto 10px;border:4px solid #c9a227}
   .logo-text{font-size:13px;letter-spacing:1px;color:#0b3d2e;font-weight:bold;margin-bottom:10px}
@@ -30,43 +41,49 @@
   .success-card{background:#fff;color:#222;border-radius:16px;padding:25px 20px}
   .success-card h2{font-size:24px;margin:10px 0;color:#0b3d2e}
   .success-card p{font-size:16px;line-height:1.6;color:#444}
-  .wa-btn{background:#25D366 !important;display:block;text-align:center;text-decoration:none;padding:15px;border-radius:12px;font-size:18px;font-weight:bold;color:#fff !important;margin-top:18px}
+  .ref-box{background:#eef6f1;border:1px dashed #0b3d2e;padding:12px;border-radius:10px;margin:12px 0;font-weight:bold;color:#0b3d2e}
   .back-btn{background:#eee !important;color:#222 !important;font-size:14px !important;padding:12px !important}
 </style>
 </head>
 <body>
-<div class="top">🇱🇷 LIBERIA HOPE MICROFINANCE - ENGLISH VERSION</div>
+<div class="top">🇱🇷 LIBERIA HOPE MICROFINANCE</div>
 
 <div class="wrap" id="formPage">
   <h1>Get a Loan $100 to $1,000</h1>
   <p class="sub">For Business, Market Work and School Fees</p>
   <div class="badge"><span>✓ No Fee Before</span><span>✓ Safe</span><span>✓ We Reply Fast</span></div>
+  <p class="scroll-hint">👇 Scroll down to fill all — it is short</p>
 
   <div class="card">
     <h2 style="margin:0;font-size:20px">Apply Now</h2>
-    <p style="font-size:13px;color:#555;margin:6px 0 0">Fill this form. We will get it on Telegram.</p>
-
+    <p style="font-size:13px;color:#555;margin:6px 0 0">Fill all boxes. We will get everything on Telegram.</p>
     <form id="loanForm">
-      <label>Your Full Name *</label>
-      <input type="text" id="name" required placeholder="e.g. Mary Johnson">
-      <label>Your Phone / WhatsApp Number *</label>
-      <input type="tel" id="phone" required placeholder="e.g. 0770 123 456">
-      <label>Your MTN MoMo Number *</label>
+      <label>1. Your Full Name *</label>
+      <input type="text" id="name" required placeholder="e.g. Mary Johnson" autocomplete="name">
+
+      <label>2. Your Phone Number *</label>
+      <input type="tel" id="phone" required placeholder="e.g. 0770 123 456" autocomplete="tel">
+
+      <label>3. Your MTN MoMo Number *</label>
       <input type="tel" id="momo" required placeholder="e.g. 0880 123 456">
-      <label>Where Do You Live? - County *</label>
+
+      <label>4. Where Do You Live? - County *</label>
       <select id="county" required>
         <option value="">Pick your county</option>
         <option>Montserrado</option><option>Nimba</option><option>Bong</option>
         <option>Lofa</option><option>Grand Bassa</option><option>Margibi</option>
+        <option>Grand Gedeh</option><option>Grand Cape Mount</option><option>River Gee</option>
         <option>Other</option>
       </select>
-      <label>Why Do You Need The Loan? *</label>
+
+      <label>5. Why Do You Need The Loan? *</label>
       <select id="purpose" required>
         <option value="">Pick one</option>
         <option>Market Business</option><option>Small Shop</option>
         <option>School Fees</option><option>Farming</option><option>Other Business</option>
       </select>
-      <label>How Much Do You Want? *</label>
+
+      <label>6. How Much Do You Want? *</label>
       <div class="amounts">
         <button type="button" onclick="setAmount(100,this)">$100</button>
         <button type="button" onclick="setAmount(200,this)">$200</button>
@@ -75,14 +92,18 @@
         <button type="button" onclick="setAmount(1000,this)">$1,000</button>
       </div>
       <input type="number" id="amount" min="100" max="1000" required placeholder="Type $100 to $1000">
-      <label>Tell Us Small About Your Business</label>
-      <textarea id="msg" rows="3" placeholder="e.g. I sell clothes in Red Light Market..."></textarea>
+
+      <label>7. Tell Us Small About Your Business</label>
+      <textarea id="msg" rows="3" placeholder="e.g. I sell clothes in Red Light Market, I have been selling for 2 years..."></textarea>
+
       <label style="font-weight:normal;font-size:13px">
         <input type="checkbox" required style="width:auto"> I know you will NEVER ask me for my PIN, password, or money before approval.
       </label>
+
       <button type="submit" id="submitBtn">Send My Application →</button>
       <p id="status" style="text-align:center;font-size:13px;margin-top:10px"></p>
     </form>
+
     <div class="momo">
       <b>💛 MTN MoMo - How To Pay Back</b><br>
       You can pay back with <b>MTN MoMo</b>.<br>
@@ -93,19 +114,17 @@
   <div class="footer">Liberia Hope Microfinance<br>Monrovia, Liberia | Mon - Sat, 8am - 5pm<br>We will check your details before we approve.</div>
 </div>
 
-<!-- SUCCESS PAGE WITH LOGO -->
+<!-- SUCCESS PAGE -->
 <div class="wrap" id="successPage">
   <div class="success-card">
-    <!-- 👇 IF YOU HAVE A LOGO IMAGE, REPLACE THIS DIV WITH: <img src="logo.png" style="width:110px;border-radius:50%"> -->
     <div class="logo">LH</div>
     <div class="logo-text">LIBERIA HOPE<br>MICROFINANCE</div>
     <div class="check">✅</div>
     <h2>Your Application Is Being Processed</h2>
-    <p>Thank you, <b id="successName">Friend</b>!<br><br>
-    We have received your application.<br>
-    <b>Go back to WhatsApp for the next instructions.</b><br>
-    We will message you very soon.</p>
-    <a id="waLink" class="wa-btn" href="#" target="_blank">Go Back to WhatsApp →</a>
+    <p>Thank you, <b id="successName">Friend</b>!<br>
+    We have received all your details.</p>
+    <div class="ref-box">Your Ref Number:<br><span id="refNumber" style="font-size:20px">LH-0000</span><br><span style="font-weight:normal;font-size:13px">Keep this number. We will ask for it.</span></div>
+    <p>Please wait, we will contact you very soon on the number you gave.</p>
     <button class="back-btn" onclick="goBack()">Apply For Another Person</button>
   </div>
 </div>
@@ -121,7 +140,6 @@ function goBack(){
   document.getElementById('formPage').style.display = 'block';
   window.scrollTo(0,0);
 }
-
 document.getElementById('loanForm').addEventListener('submit', async function(e){
   e.preventDefault();
   const btn = document.getElementById('submitBtn');
@@ -130,20 +148,13 @@ document.getElementById('loanForm').addEventListener('submit', async function(e)
   btn.textContent = "Sending...";
   status.textContent = "";
 
-  // 👇👇 TELEGRAM - PUT YOURS HERE
-  const BOT_TOKEN = "9017756392:AAGi8vZ-Iu0spXo1sYoZqEf_fOdfROjWm7g";
-  const CHAT_ID = "8996724713";
-
-  // 👇👇 WHATSAPP - PUT YOUR WHATSAPP NUMBER HERE e.g. 231770123456 (no +)
-  const YOUR_WHATSAPP = "231770123456";
-
-  const name = document.getElementById('name').value;
-  const phone = document.getElementById('phone').value;
-  const momo = document.getElementById('momo').value;
+  const name = document.getElementById('name').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const momo = document.getElementById('momo').value.trim();
   const county = document.getElementById('county').value;
   const purpose = document.getElementById('purpose').value;
   const amount = document.getElementById('amount').value;
-  const msg = document.getElementById('msg').value;
+  const msg = document.getElementById('msg').value.trim() || "Not provided";
 
   if(amount < 100 || amount > 1000){
     alert("Please type $100 to $1000");
@@ -152,7 +163,11 @@ document.getElementById('loanForm').addEventListener('submit', async function(e)
     return;
   }
 
-  const text = `NEW LOAN - Liberia Hope Microfinance\n\nName: ${name}\nPhone: ${phone}\nMTN MoMo: ${momo}\nCounty: ${county}\nReason: ${purpose}\nLoan Amount: $${amount}\nBusiness: ${msg}`;
+  // Make a Ref Number so you can track the person
+  const ref = "LH-" + Math.floor(1000 + Math.random()*9000);
+  const now = new Date().toLocaleString();
+
+  const text = `🔔 NEW LOAN APPLICATION - Liberia Hope Microfinance\n\nRef: ${ref}\nDate: ${now}\n\n👤 Name: ${name}\n📞 Phone: ${phone}\n💛 MTN MoMo: ${momo}\n📍 County: ${county}\n🎯 Reason: ${purpose}\n💰 Loan Amount: $${amount}\n📝 Business: ${msg}\n\n--- End ---`;
 
   try{
     const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
@@ -161,16 +176,14 @@ document.getElementById('loanForm').addEventListener('submit', async function(e)
       body: JSON.stringify({chat_id: CHAT_ID, text: text})
     });
     if(res.ok){
-      // SHOW SUCCESS PAGE WITH LOGO
       document.getElementById('successName').textContent = name;
-      const waText = encodeURIComponent(`Hello Liberia Hope Microfinance, my name is ${name}. I just sent my loan application of $${amount}. I am waiting for the next instructions.`);
-      document.getElementById('waLink').href = `https://wa.me/${YOUR_WHATSAPP}?text=${waText}`;
+      document.getElementById('refNumber').textContent = ref;
       document.getElementById('formPage').style.display = 'none';
       document.getElementById('successPage').style.display = 'block';
       window.scrollTo(0,0);
       document.getElementById('loanForm').reset();
     } else {
-      status.textContent = "❌ Not sent. Did you press START on your bot? Check Token and Chat ID.";
+      status.textContent = "❌ Not sent. Did you press START on your bot? Check Token and Chat ID at the TOP.";
       status.style.color = "red";
     }
   } catch(err){
