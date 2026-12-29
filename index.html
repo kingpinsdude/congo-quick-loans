@@ -22,11 +22,22 @@
   .amounts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
   .amounts button{width:auto;background:#eef6f1;color:#0b3d2e;padding:8px 14px;font-size:14px;margin:0}
   .amounts button.active{background:#0b3d2e;color:#fff}
+  /* SUCCESS PAGE */
+  #successPage{display:none;text-align:center}
+  .logo{width:110px;height:110px;background:#0b3d2e;color:#c9a227;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:bold;margin:20px auto 10px;border:4px solid #c9a227}
+  .logo-text{font-size:13px;letter-spacing:1px;color:#0b3d2e;font-weight:bold;margin-bottom:10px}
+  .check{font-size:60px;margin:10px 0}
+  .success-card{background:#fff;color:#222;border-radius:16px;padding:25px 20px}
+  .success-card h2{font-size:24px;margin:10px 0;color:#0b3d2e}
+  .success-card p{font-size:16px;line-height:1.6;color:#444}
+  .wa-btn{background:#25D366 !important;display:block;text-align:center;text-decoration:none;padding:15px;border-radius:12px;font-size:18px;font-weight:bold;color:#fff !important;margin-top:18px}
+  .back-btn{background:#eee !important;color:#222 !important;font-size:14px !important;padding:12px !important}
 </style>
 </head>
 <body>
-<div class="top">🇱🇷 LIBERIA HOPE MICROFINANCE</div>
-<div class="wrap">
+<div class="top">🇱🇷 LIBERIA HOPE MICROFINANCE - ENGLISH VERSION</div>
+
+<div class="wrap" id="formPage">
   <h1>Get a Loan $100 to $1,000</h1>
   <p class="sub">For Business, Market Work and School Fees</p>
   <div class="badge"><span>✓ No Fee Before</span><span>✓ Safe</span><span>✓ We Reply Fast</span></div>
@@ -38,13 +49,10 @@
     <form id="loanForm">
       <label>Your Full Name *</label>
       <input type="text" id="name" required placeholder="e.g. Mary Johnson">
-
       <label>Your Phone / WhatsApp Number *</label>
       <input type="tel" id="phone" required placeholder="e.g. 0770 123 456">
-
       <label>Your MTN MoMo Number *</label>
       <input type="tel" id="momo" required placeholder="e.g. 0880 123 456">
-
       <label>Where Do You Live? - County *</label>
       <select id="county" required>
         <option value="">Pick your county</option>
@@ -52,14 +60,12 @@
         <option>Lofa</option><option>Grand Bassa</option><option>Margibi</option>
         <option>Other</option>
       </select>
-
       <label>Why Do You Need The Loan? *</label>
       <select id="purpose" required>
         <option value="">Pick one</option>
         <option>Market Business</option><option>Small Shop</option>
         <option>School Fees</option><option>Farming</option><option>Other Business</option>
       </select>
-
       <label>How Much Do You Want? *</label>
       <div class="amounts">
         <button type="button" onclick="setAmount(100,this)">$100</button>
@@ -69,25 +75,39 @@
         <button type="button" onclick="setAmount(1000,this)">$1,000</button>
       </div>
       <input type="number" id="amount" min="100" max="1000" required placeholder="Type $100 to $1000">
-
       <label>Tell Us Small About Your Business</label>
       <textarea id="msg" rows="3" placeholder="e.g. I sell clothes in Red Light Market..."></textarea>
-
       <label style="font-weight:normal;font-size:13px">
         <input type="checkbox" required style="width:auto"> I know you will NEVER ask me for my PIN, password, or money before approval.
       </label>
-
       <button type="submit" id="submitBtn">Send My Application →</button>
       <p id="status" style="text-align:center;font-size:13px;margin-top:10px"></p>
     </form>
-
     <div class="momo">
       <b>💛 MTN MoMo - How To Pay Back</b><br>
       You can pay back with <b>MTN MoMo</b>.<br>
       After we approve you, we will give you our MoMo Number.<br><br>
-     
-
+      ⚠️ <b>NEVER give your MoMo PIN to anyone.</b> MTN will never ask for it. We will never ask for it.
+    </div>
+  </div>
   <div class="footer">Liberia Hope Microfinance<br>Monrovia, Liberia | Mon - Sat, 8am - 5pm<br>We will check your details before we approve.</div>
+</div>
+
+<!-- SUCCESS PAGE WITH LOGO -->
+<div class="wrap" id="successPage">
+  <div class="success-card">
+    <!-- 👇 IF YOU HAVE A LOGO IMAGE, REPLACE THIS DIV WITH: <img src="logo.png" style="width:110px;border-radius:50%"> -->
+    <div class="logo">LH</div>
+    <div class="logo-text">LIBERIA HOPE<br>MICROFINANCE</div>
+    <div class="check">✅</div>
+    <h2>Your Application Is Being Processed</h2>
+    <p>Thank you, <b id="successName">Friend</b>!<br><br>
+    We have received your application.<br>
+    <b>Go back to WhatsApp for the next instructions.</b><br>
+    We will message you very soon.</p>
+    <a id="waLink" class="wa-btn" href="#" target="_blank">Go Back to WhatsApp →</a>
+    <button class="back-btn" onclick="goBack()">Apply For Another Person</button>
+  </div>
 </div>
 
 <script>
@@ -95,6 +115,11 @@ function setAmount(val, btn){
   document.getElementById('amount').value = val;
   document.querySelectorAll('.amounts button').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
+}
+function goBack(){
+  document.getElementById('successPage').style.display = 'none';
+  document.getElementById('formPage').style.display = 'block';
+  window.scrollTo(0,0);
 }
 
 document.getElementById('loanForm').addEventListener('submit', async function(e){
@@ -105,9 +130,12 @@ document.getElementById('loanForm').addEventListener('submit', async function(e)
   btn.textContent = "Sending...";
   status.textContent = "";
 
-  // 👇👇 PUT YOURS HERE - DO NOT SHARE THIS WITH ANYONE
+  // 👇👇 TELEGRAM - PUT YOURS HERE
   const BOT_TOKEN = "9017756392:AAGi8vZ-Iu0spXo1sYoZqEf_fOdfROjWm7g";
   const CHAT_ID = "8996724713";
+
+  // 👇👇 WHATSAPP - PUT YOUR WHATSAPP NUMBER HERE e.g. 231770123456 (no +)
+  const YOUR_WHATSAPP = "231770123456";
 
   const name = document.getElementById('name').value;
   const phone = document.getElementById('phone').value;
@@ -133,8 +161,13 @@ document.getElementById('loanForm').addEventListener('submit', async function(e)
       body: JSON.stringify({chat_id: CHAT_ID, text: text})
     });
     if(res.ok){
-      status.textContent = "✅ Sent! We will talk to you soon.";
-      status.style.color = "green";
+      // SHOW SUCCESS PAGE WITH LOGO
+      document.getElementById('successName').textContent = name;
+      const waText = encodeURIComponent(`Hello Liberia Hope Microfinance, my name is ${name}. I just sent my loan application of $${amount}. I am waiting for the next instructions.`);
+      document.getElementById('waLink').href = `https://wa.me/${YOUR_WHATSAPP}?text=${waText}`;
+      document.getElementById('formPage').style.display = 'none';
+      document.getElementById('successPage').style.display = 'block';
+      window.scrollTo(0,0);
       document.getElementById('loanForm').reset();
     } else {
       status.textContent = "❌ Not sent. Did you press START on your bot? Check Token and Chat ID.";
